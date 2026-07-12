@@ -1,0 +1,13 @@
+/*
+  =============================================================
+  views/registrar-clase.css
+  =============================================================
+  Los campos del formulario ya están resueltos por las clases
+  genéricas .campo-formulario en components.css — acá solo van
+  ajustes propios de esta vista, si llegan a necesitarse.
+  =============================================================
+*/
+
+#formulario-registrar-clase button[type="submit"] {
+  margin-top: var(--space-2);
+}

@@ -1,0 +1,28 @@
+/*
+  =============================================================
+  views/pagos.css
+  =============================================================
+*/
+
+.pagos-view__tarjeta-total {
+  text-align: center;
+}
+
+.pagos-view__nuevo-pago summary {
+  list-style: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.pagos-view__nuevo-pago summary::-webkit-details-marker {
+  display: none;
+}
+
+.pagos-view__nuevo-pago form {
+  margin-top: var(--space-4);
+}
+
+.pagos-view__tarjeta {
+  width: 100%;
+  text-align: left;
+}

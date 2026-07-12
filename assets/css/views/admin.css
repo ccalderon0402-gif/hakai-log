@@ -1,0 +1,23 @@
+/*
+  =============================================================
+  views/admin.css
+  =============================================================
+  Compartido por las tres vistas de admin (usuarios, pagos,
+  estadísticas) — se carga una sola vez gracias a
+  cargarEstilosDeVista, aunque las tres la referencien.
+  =============================================================
+*/
+
+.admin-view__fila-usuario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.admin-view__campo-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+}

@@ -1,0 +1,45 @@
+/*
+  =============================================================
+  BREAKPOINTS.CSS — Enriquecimiento progresivo (mobile first)
+  =============================================================
+  Regla del proyecto: SOLO min-width. Nunca max-width para restar
+  estilos ya definidos en base.css. Este archivo únicamente AGREGA
+  comportamiento para pantallas más grandes; si se elimina por
+  completo, la app debe seguir siendo 100% funcional en mobile.
+  =============================================================
+*/
+
+/* ---------- Tablet en adelante (~768px) ---------- */
+@media (min-width: 768px) {
+
+  .app-shell {
+    /* En pantallas grandes le damos un poco más de aire lateral,
+       pero seguimos limitando el ancho (ver --content-max-width) */
+    padding-top: var(--space-5);
+  }
+
+  .modal-overlay {
+    /* En desktop el modal se centra en vez de subir desde abajo */
+    align-items: center;
+  }
+
+  .modal-content {
+    border-radius: var(--radius-card);
+  }
+}
+
+/* ---------- Desktop (~1024px) ---------- */
+@media (min-width: 1024px) {
+
+  .app-navbar {
+    /* Idea a futuro: convertir la navbar inferior en lateral.
+       Se deja el selector preparado; el layout final se define
+       cuando se construyan las vistas reales (etapas 4 en adelante). */
+    max-width: var(--content-max-width);
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    border-left: 1px solid var(--color-gray-light);
+    border-right: 1px solid var(--color-gray-light);
+  }
+}

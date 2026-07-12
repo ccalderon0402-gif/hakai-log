@@ -1,0 +1,21 @@
+/*
+  =============================================================
+  views/estadisticas.css
+  =============================================================
+*/
+
+.estadisticas-view__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.estadisticas-view__indicador {
+  text-align: center;
+}
+
+#grafico-tipos-entrenamiento {
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-2);
+}

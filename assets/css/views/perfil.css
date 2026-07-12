@@ -1,0 +1,31 @@
+/*
+  =============================================================
+  views/perfil.css
+  =============================================================
+*/
+
+.perfil-view__foto-contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.perfil-view__foto {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-color: var(--color-gray-light);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-medium);
+}
+
+.perfil-view__boton-foto {
+  cursor: pointer;
+}

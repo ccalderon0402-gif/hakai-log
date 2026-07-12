@@ -1,0 +1,20 @@
+/*
+  =============================================================
+  views/historial.css
+  =============================================================
+*/
+
+.historial-view__tarjeta {
+  width: 100%;
+  text-align: left;
+}
+
+.historial-view__acciones-modal {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.historial-view__acciones-modal .button {
+  flex: 1;
+}

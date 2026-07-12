@@ -1,0 +1,45 @@
+/*
+  =============================================================
+  NAVIGATION.CSS — Navbar inferior (patrón app nativa)
+  =============================================================
+  navbar.js controla cuándo se muestra (solo con sesión activa)
+  y qué item queda marcado como activo según la ruta actual.
+  =============================================================
+*/
+
+.app-navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-gray-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 50;
+  /* Respeta el "home indicator" de iPhones sin notch físico */
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.app-navbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  color: var(--color-gray-medium);
+  font-size: var(--font-size-xs);
+  transition: color var(--transition-base);
+}
+
+.app-navbar__item--active {
+  color: var(--color-black);
+}
+
+.app-navbar__item--active .app-navbar__icon {
+  color: var(--color-accent-gold);
+}

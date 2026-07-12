@@ -1,0 +1,187 @@
+/*
+  =============================================================
+  COMPONENTS.CSS — Componentes de UI reutilizables
+  =============================================================
+  Estilos de piezas que se repiten entre vistas: tarjetas, botones,
+  modal, toast. Cada vista puede extender estos componentes desde
+  su propio archivo CSS (assets/css/views/*.css), pero la base
+  vive acá para no duplicar reglas.
+  =============================================================
+*/
+
+/* ---------- Tarjeta base ---------- */
+.card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-4);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.card:active {
+  transform: scale(0.98); /* Feedback táctil sutil en mobile */
+}
+
+/* ---------- Botones ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-button);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button--primary {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.button--accent {
+  background-color: var(--color-accent-gold);
+  color: var(--color-black);
+}
+
+.button--ghost {
+  background-color: transparent;
+  color: var(--color-black);
+  border: 1px solid var(--color-gray-light);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ---------- Modal ---------- */
+/* Usado, por ejemplo, para el detalle de una clase en el historial */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.5);
+  display: flex;
+  align-items: flex-end; /* En mobile, el modal sube desde abajo (patrón "sheet") */
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  animation: fade-in var(--transition-slow) forwards;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: var(--content-max-width);
+  background-color: var(--color-white);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding: var(--space-5) var(--space-4);
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+/* ---------- Toast (notificaciones tipo "clase guardada") ---------- */
+.toast-container {
+  position: fixed;
+  bottom: calc(var(--navbar-height) + var(--space-4));
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ---------- Badge (estado, tipo de entrenamiento) ---------- */
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  background-color: var(--color-gray-light);
+  color: var(--color-black);
+}
+
+/* ---------- Campos de formulario (compartidos por todas las vistas) ---------- */
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border: none;
+}
+
+.campo-formulario__etiqueta {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-medium);
+}
+
+.campo-formulario input[type="text"],
+.campo-formulario input[type="number"],
+.campo-formulario input[type="date"],
+.campo-formulario input[type="time"],
+.campo-formulario input[type="password"],
+.campo-formulario select,
+.campo-formulario textarea {
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--radius-button);
+  padding: var(--space-3);
+  font-size: var(--font-size-base);
+  min-height: var(--touch-target-min);
+  background-color: var(--color-white);
+  transition: border-color var(--transition-base);
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+  outline: none;
+  border-color: var(--color-accent-gold);
+}
+
+.campo-formulario textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+/* Grupo de estados de ánimo (radios con emoji) — ver formulario-clase.js */
+.formulario-clase__estados {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.formulario-clase__estado {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--radius-button);
+  min-height: var(--touch-target-min);
+}
+
+.formulario-clase__estado:has(input:checked) {
+  border-color: var(--color-accent-gold);
+  background-color: rgba(212, 160, 23, 0.08);
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Hakai Log",
+  "short_name": "Hakai Log",
+  "description": "Bitácora personal de entrenamiento — Hakai Fight",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "assets/img/icons-pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icons-pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

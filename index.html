@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mobile first: el viewport es lo primero que se define -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hakai Log</title>
+  <meta name="description" content="Bitácora personal de entrenamiento — Hakai Fight" />
+  <meta name="theme-color" content="#0A0A0A" />
+
+  <!--
+    Preparado para PWA: el manifest queda enlazado desde el día uno,
+    pero no se registra ningún service worker todavía (ver sw.js).
+    Esto no genera el prompt de instalación por sí solo.
+  -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Hojas de estilo globales, en orden de cascada intencional -->
+  <link rel="stylesheet" href="assets/css/reset.css" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/navigation.css" />
+  <link rel="stylesheet" href="assets/css/breakpoints.css" />
+</head>
+<body>
+
+  <!--
+    Contenedor único donde el router inyecta cada vista.
+    Ninguna vista existe como HTML aparte: todas se renderizan aquí
+    mediante JavaScript (ver assets/js/router.js y assets/js/views/*.js).
+  -->
+  <main id="app" class="app-shell" aria-live="polite"></main>
+
+  <!--
+    Contenedor de la navegación inferior (navbar tipo app).
+    Se muestra/oculta según si hay sesión activa (lo controla navbar.js).
+  -->
+  <nav id="app-navbar" class="app-navbar" hidden></nav>
+
+  <!-- Contenedor de notificaciones tipo toast, fuera del flujo de las vistas -->
+  <div id="app-toast-container" class="toast-container" aria-live="assertive"></div>
+
+  <!--
+    Carga de scripts en orden de dependencia.
+    Módulos ES nativos (type="module"): permite usar import/export
+    sin necesidad de un bundler, manteniendo la app 100% HTML/CSS/JS puro.
+  -->
+  <script type="module" src="assets/js/app.js"></script>
+
+</body>
+</html>
