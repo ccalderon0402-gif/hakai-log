@@ -2,12 +2,19 @@
   =============================================================
   views/registrar-clase.css
   =============================================================
-  Los campos del formulario ya están resueltos por las clases
-  genéricas .campo-formulario en components.css — acá solo van
-  ajustes propios de esta vista, si llegan a necesitarse.
+  SPRINT 2.1: menos ruido — fecha/hora y tipo/duración van
+  agrupados (ver components.css → .formulario-clase__fila), y el
+  botón de guardar es grande, sin distracciones alrededor.
   =============================================================
 */
 
-#formulario-registrar-clase button[type="submit"] {
+.registrar-clase-view header p {
+  margin-top: var(--space-1);
+}
+
+.registrar-clase-view__boton-guardar {
+  width: 100%;
+  min-height: 52px;
+  font-size: var(--font-size-lg);
   margin-top: var(--space-2);
 }

@@ -23,40 +23,43 @@ export async function renderizarLogin(contenedor) {
     <div class="login-view">
 
       <div class="login-view__marca">
+        <div class="login-view__logo" aria-hidden="true">HF</div>
         <h1 class="login-view__titulo">Hakai <span class="text-accent">Log</span></h1>
         <p class="text-secondary">Tu bitácora personal de entrenamiento</p>
       </div>
 
-      <form id="formulario-login" class="login-view__formulario stack" novalidate>
-        <label class="login-view__campo">
-          <span class="login-view__etiqueta">Usuario</span>
-          <input
-            type="text"
-            id="input-usuario"
-            name="usuario"
-            autocomplete="username"
-            autocapitalize="none"
-            required
-          />
-        </label>
+      <div class="card login-view__tarjeta">
+        <form id="formulario-login" class="login-view__formulario stack" novalidate>
+          <label class="campo-formulario">
+            <span class="campo-formulario__etiqueta">Usuario</span>
+            <input
+              type="text"
+              id="input-usuario"
+              name="usuario"
+              autocomplete="username"
+              autocapitalize="none"
+              required
+            />
+          </label>
 
-        <label class="login-view__campo">
-          <span class="login-view__etiqueta">Contraseña</span>
-          <input
-            type="password"
-            id="input-contrasena"
-            name="contrasena"
-            autocomplete="current-password"
-            required
-          />
-        </label>
+          <label class="campo-formulario">
+            <span class="campo-formulario__etiqueta">Contraseña</span>
+            <input
+              type="password"
+              id="input-contrasena"
+              name="contrasena"
+              autocomplete="current-password"
+              required
+            />
+          </label>
 
-        <p id="mensaje-error-login" class="login-view__error" hidden></p>
+          <p id="mensaje-error-login" class="login-view__error" hidden></p>
 
-        <button type="submit" id="boton-ingresar" class="button button--primary login-view__boton">
-          Ingresar
-        </button>
-      </form>
+          <button type="submit" id="boton-ingresar" class="button button--primary login-view__boton">
+            Ingresar
+          </button>
+        </form>
+      </div>
 
     </div>
   `;

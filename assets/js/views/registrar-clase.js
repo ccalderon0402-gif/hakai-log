@@ -41,15 +41,20 @@ export async function renderizarRegistrarClase(contenedor) {
     return;
   }
 
-  const fechaDeHoy = new Date().toISOString().slice(0, 10);
+  const ahora = new Date();
+  const fechaDeHoy = ahora.toISOString().slice(0, 10);
+  const horaActual = ahora.toTimeString().slice(0, 5);
 
   contenedor.innerHTML = `
-    <div class="view-padding stack">
-      <h1>Registrar clase</h1>
+    <div class="view-padding stack registrar-clase-view">
+      <header>
+        <h1>Registrar clase</h1>
+        <p class="text-secondary">Fecha y hora ya están completas — solo confirmá los detalles.</p>
+      </header>
 
       <form id="formulario-registrar-clase" class="stack">
-        ${construirHtmlCamposClase(opcionesConfig, { fecha: fechaDeHoy })}
-        <button type="submit" class="button button--primary">Guardar clase</button>
+        ${construirHtmlCamposClase(opcionesConfig, { fecha: fechaDeHoy, hora: horaActual })}
+        <button type="submit" class="button button--primary registrar-clase-view__boton-guardar">Guardar clase</button>
       </form>
     </div>
   `;

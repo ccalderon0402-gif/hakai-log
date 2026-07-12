@@ -28,38 +28,42 @@ export function construirHtmlCamposClase(opcionesConfig, valores = {}) {
   const duraciones = opcionesConfig.duraciones_clase_minutos || [];
 
   return `
-    <label class="campo-formulario">
-      <span class="campo-formulario__etiqueta">Fecha</span>
-      <input type="date" name="fecha" value="${valores.fecha || ""}" required />
-    </label>
+    <div class="formulario-clase__fila">
+      <label class="campo-formulario">
+        <span class="campo-formulario__etiqueta">Fecha</span>
+        <input type="date" name="fecha" value="${valores.fecha || ""}" required />
+      </label>
 
-    <label class="campo-formulario">
-      <span class="campo-formulario__etiqueta">Hora</span>
-      <input type="time" name="hora" value="${valores.hora || ""}" required />
-    </label>
+      <label class="campo-formulario">
+        <span class="campo-formulario__etiqueta">Hora</span>
+        <input type="time" name="hora" value="${valores.hora || ""}" required />
+      </label>
+    </div>
 
-    <label class="campo-formulario">
-      <span class="campo-formulario__etiqueta">Tipo de entrenamiento</span>
-      <select name="tipo_entrenamiento" required>
-        ${tiposEntrenamiento.map(function (tipo) {
-          const estaSeleccionado = valores.tipo_entrenamiento === tipo;
-          return `<option value="${tipo}" ${estaSeleccionado ? "selected" : ""}>${tipo}</option>`;
-        }).join("")}
-      </select>
-    </label>
+    <div class="formulario-clase__fila">
+      <label class="campo-formulario">
+        <span class="campo-formulario__etiqueta">Tipo</span>
+        <select name="tipo_entrenamiento" required>
+          ${tiposEntrenamiento.map(function (tipo) {
+            const estaSeleccionado = valores.tipo_entrenamiento === tipo;
+            return `<option value="${tipo}" ${estaSeleccionado ? "selected" : ""}>${tipo}</option>`;
+          }).join("")}
+        </select>
+      </label>
 
-    <label class="campo-formulario">
-      <span class="campo-formulario__etiqueta">Duración</span>
-      <select name="duracion_minutos" required>
-        ${duraciones.map(function (duracion) {
-          const estaSeleccionada = String(valores.duracion_minutos) === String(duracion);
-          return `<option value="${duracion}" ${estaSeleccionada ? "selected" : ""}>${duracion} minutos</option>`;
-        }).join("")}
-      </select>
-    </label>
+      <label class="campo-formulario">
+        <span class="campo-formulario__etiqueta">Duración</span>
+        <select name="duracion_minutos" required>
+          ${duraciones.map(function (duracion) {
+            const estaSeleccionada = String(valores.duracion_minutos) === String(duracion);
+            return `<option value="${duracion}" ${estaSeleccionada ? "selected" : ""}>${duracion} min</option>`;
+          }).join("")}
+        </select>
+      </label>
+    </div>
 
     <fieldset class="campo-formulario">
-      <legend class="campo-formulario__etiqueta">Estado del entrenamiento</legend>
+      <legend class="campo-formulario__etiqueta">¿Cómo estuvo la clase?</legend>
       <div class="formulario-clase__estados">
         ${ESTADOS_DE_ANIMO.map(function (estado) {
           const estaMarcado = valores.estado_animo === estado.valor;
@@ -74,8 +78,8 @@ export function construirHtmlCamposClase(opcionesConfig, valores = {}) {
     </fieldset>
 
     <label class="campo-formulario">
-      <span class="campo-formulario__etiqueta">Notas</span>
-      <textarea name="notas" rows="3">${valores.notas || ""}</textarea>
+      <span class="campo-formulario__etiqueta">Notas (opcional)</span>
+      <textarea name="notas" rows="2">${valores.notas || ""}</textarea>
     </label>
   `;
 }

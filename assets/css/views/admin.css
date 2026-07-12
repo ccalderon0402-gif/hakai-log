@@ -3,8 +3,7 @@
   views/admin.css
   =============================================================
   Compartido por las tres vistas de admin (usuarios, pagos,
-  estadísticas) — se carga una sola vez gracias a
-  cargarEstilosDeVista, aunque las tres la referencien.
+  estadísticas) — se carga una sola vez.
   =============================================================
 */
 

@@ -2,7 +2,30 @@
   =============================================================
   views/estadisticas.css
   =============================================================
+  SPRINT 2.1: racha destacada arriba, grid de indicadores agrupados,
+  gráficos con prioridad visual (más aire, encabezado con ícono).
+  =============================================================
 */
+
+.estadisticas-view__tarjeta-racha {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: linear-gradient(135deg, var(--color-gold-soft) 0%, var(--color-white) 60%);
+}
+
+.estadisticas-view__icono-racha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  color: var(--color-gold);
+  box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
+}
 
 .estadisticas-view__grid {
   display: grid;
@@ -14,8 +37,30 @@
   text-align: center;
 }
 
-#grafico-tipos-entrenamiento {
+.estadisticas-view__encabezado-grafico {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-gold);
+}
+
+.estadisticas-view__encabezado-grafico p {
+  color: var(--color-gray-medium);
+}
+
+.estadisticas-view__fila-destacados {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.estadisticas-view__fila-destacados > div {
+  flex: 1;
+}
+
+#grafico-tipos-entrenamiento,
+#grafico-evolucion {
   width: 100%;
   height: auto;
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
 }

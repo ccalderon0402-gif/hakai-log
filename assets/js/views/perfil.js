@@ -12,6 +12,7 @@ import { exigirSesionActiva, cerrarSesion } from "../auth.js";
 import { llamarBackend } from "../api.js";
 import { mostrarToast } from "../components/toast.js";
 import { configurarSelectorDeFoto } from "../components/image-upload.js";
+import { ICONOS } from "../icons.js";
 
 /**
  * El objetivo del alumno se mantiene como lista fija en el código
@@ -72,44 +73,53 @@ function construirHtmlPerfil(perfil) {
     <div class="view-padding stack">
       <h1>Perfil</h1>
 
-      <div class="perfil-view__foto-contenedor">
-        <div
-          class="perfil-view__foto"
-          id="perfil-foto-preview"
-          style="${urlFoto ? `background-image:url('${urlFoto}')` : ""}"
-        >${urlFoto ? "" : `<span>${inicialDelNombre}</span>`}</div>
+      <div class="card perfil-view__tarjeta-foto">
+        <div class="perfil-view__foto-contenedor">
+          <div
+            class="perfil-view__foto"
+            id="perfil-foto-preview"
+            style="${urlFoto ? `background-image:url('${urlFoto}')` : ""}"
+          >${urlFoto ? "" : `<span>${inicialDelNombre}</span>`}</div>
 
-        <label class="button button--ghost perfil-view__boton-foto">
-          Cambiar foto
-          <input type="file" id="input-foto-perfil" accept="image/*" hidden />
-        </label>
+          <label class="perfil-view__boton-foto" title="Cambiar foto">
+            ${ICONOS.camara(18)}
+            <input type="file" id="input-foto-perfil" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <h2>${perfil.nombre}</h2>
+        <p class="text-secondary">@${perfil.usuario}</p>
       </div>
 
-      <p class="text-secondary">Usuario: ${perfil.usuario}</p>
-
       <form id="formulario-perfil" class="stack">
-        <label class="campo-formulario">
-          <span class="campo-formulario__etiqueta">Edad</span>
-          <input type="number" name="edad" value="${perfil.edad || ""}" min="0" />
-        </label>
-        <label class="campo-formulario">
-          <span class="campo-formulario__etiqueta">Peso (kg)</span>
-          <input type="number" name="peso" value="${perfil.peso || ""}" min="0" />
-        </label>
-        <label class="campo-formulario">
-          <span class="campo-formulario__etiqueta">Altura (cm)</span>
-          <input type="number" name="altura" value="${perfil.altura || ""}" min="0" />
-        </label>
-        <label class="campo-formulario">
-          <span class="campo-formulario__etiqueta">Objetivo</span>
-          <select name="objetivo">
-            <option value="">Sin definir</option>
-            ${OBJETIVOS_DISPONIBLES.map(function (objetivo) {
-              const estaSeleccionado = perfil.objetivo === objetivo;
-              return `<option value="${objetivo}" ${estaSeleccionado ? "selected" : ""}>${objetivo}</option>`;
-            }).join("")}
-          </select>
-        </label>
+        <div class="formulario-clase__fila">
+          <label class="campo-formulario">
+            <span class="campo-formulario__etiqueta">Edad</span>
+            <input type="number" name="edad" value="${perfil.edad || ""}" min="0" placeholder="—" />
+          </label>
+          <label class="campo-formulario">
+            <span class="campo-formulario__etiqueta">Peso (kg)</span>
+            <input type="number" name="peso" value="${perfil.peso || ""}" min="0" placeholder="—" />
+          </label>
+        </div>
+
+        <div class="formulario-clase__fila">
+          <label class="campo-formulario">
+            <span class="campo-formulario__etiqueta">Altura (cm)</span>
+            <input type="number" name="altura" value="${perfil.altura || ""}" min="0" placeholder="—" />
+          </label>
+          <label class="campo-formulario">
+            <span class="campo-formulario__etiqueta">Objetivo</span>
+            <select name="objetivo">
+              <option value="">Sin definir</option>
+              ${OBJETIVOS_DISPONIBLES.map(function (objetivo) {
+                const estaSeleccionado = perfil.objetivo === objetivo;
+                return `<option value="${objetivo}" ${estaSeleccionado ? "selected" : ""}>${objetivo}</option>`;
+              }).join("")}
+            </select>
+          </label>
+        </div>
+
         <p class="text-secondary" style="font-size: var(--font-size-xs)">
           Estos datos son solamente informativos.
         </p>

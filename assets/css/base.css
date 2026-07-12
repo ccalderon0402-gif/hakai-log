@@ -2,43 +2,66 @@
   =============================================================
   BASE.CSS — Estilos base (mobile first)
   =============================================================
-  Todo lo definido acá parte pensando en una pantalla de celular
-  (320–420px de ancho). Los ajustes para pantallas más grandes
-  viven exclusivamente en breakpoints.css, usando min-width para
-  AGREGAR estilos, nunca para restringir lo que ya funciona en mobile.
+  SPRINT 2: tipografía con jerarquía marcada (Manrope + Inter),
+  fondo cálido en vez de blanco clínico. Sigue siendo mobile-first:
+  breakpoints.css solo AGREGA estilos para pantallas grandes.
   =============================================================
 */
 
 body {
-  font-family: var(--font-family-base);
+  font-family: var(--font-body);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
   color: var(--color-black);
-  background-color: var(--color-white);
+  background-color: var(--color-off-white);
   line-height: 1.5;
+  -webkit-tap-highlight-color: transparent; /* Sin flash gris al tocar en mobile — sensación nativa */
 }
 
 /* ---------- Contenedor raíz de la SPA ---------- */
-/* Todas las vistas se inyectan dentro de #app (ver router.js) */
 .app-shell {
   display: block;
   width: 100%;
   max-width: var(--content-max-width);
   margin: 0 auto;
   min-height: 100dvh;
-  /* Espacio inferior reservado para que el contenido no quede tapado por la navbar */
-  padding-bottom: calc(var(--navbar-height) + var(--space-5));
+  padding-bottom: calc(var(--navbar-height) + var(--space-6));
+
+  /* Transición suave entre vistas (ver router.js) — nunca abrupta */
+  opacity: 1;
+  transition: opacity var(--transition-base);
+}
+
+.app-shell--transicionando {
+  opacity: 0;
 }
 
 /* ---------- Tipografía ---------- */
 h1, h2, h3 {
+  font-family: var(--font-display);
   font-weight: var(--font-weight-bold);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-black);
 }
 
-h1 { font-size: var(--font-size-xl); }
-h2 { font-size: var(--font-size-lg); }
-h3 { font-size: var(--font-size-base); }
+h1 {
+  font-size: var(--font-size-xl);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: var(--font-size-lg);
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+p {
+  color: var(--color-black-soft);
+}
 
 .text-secondary {
   color: var(--color-gray-medium);
@@ -46,24 +69,30 @@ h3 { font-size: var(--font-size-base); }
 }
 
 .text-accent {
-  color: var(--color-accent-gold);
+  color: var(--color-gold);
 }
 
-/* ---------- Utilidades de layout mínimas ---------- */
-/* Se mantienen pocas a propósito: preferimos CSS específico por vista
-   antes que un sistema de utilidades tipo Tailwind (fuera de alcance del proyecto) */
+/* ---------- Utilidades de layout ---------- */
 .view-padding {
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-6) var(--space-4) var(--space-5);
 }
 
 .stack {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 /* ---------- Foco visible (accesibilidad, no negociable) ---------- */
 :focus-visible {
-  outline: 2px solid var(--color-accent-gold);
+  outline: 2px solid var(--color-gold);
   outline-offset: 2px;
+  border-radius: var(--radius-input);
+}
+
+/* ---------- Reduce motion: respetar siempre la preferencia del sistema ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .app-shell {
+    transition: none;
+  }
 }

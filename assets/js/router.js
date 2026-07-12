@@ -49,6 +49,11 @@ function obtenerRutaActualDesdeHash() {
  * Si la ruta no existe en el mapa, se considera un error de
  * navegación y se informa por consola (no debería pasar en producción
  * si todas las rutas están bien registradas en app.js).
+ *
+ * Sprint 2 (UI): se agrega un fade breve antes de reemplazar el
+ * contenido, para que el cambio de vista se sienta como una
+ * transición y no como un salto brusco. Es puramente visual — no
+ * cambia el orden de renderizado ni las llamadas al backend.
  */
 async function renderizarRutaActual() {
   const nombreDeRuta = obtenerRutaActualDesdeHash();
@@ -59,12 +64,17 @@ async function renderizarRutaActual() {
     return;
   }
 
-  // Limpieza simple del contenedor antes de pintar la nueva vista.
+  contenedorApp.classList.add("app-shell--transicionando");
+
+  // Espera un frame para que el navegador aplique la opacidad antes
+  // de reemplazar el contenido — si no, no hay nada que transicionar.
+  await new Promise((resolve) => setTimeout(resolve, 90));
+
   contenedorApp.innerHTML = "";
   await funcionDeVista(contenedorApp);
 
-  // Llevar el scroll arriba en cada cambio de vista (sensación de app nativa).
   contenedorApp.scrollTo({ top: 0 });
+  contenedorApp.classList.remove("app-shell--transicionando");
 }
 
 /**

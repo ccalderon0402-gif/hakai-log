@@ -2,9 +2,9 @@
   =============================================================
   views/login.css
   =============================================================
-  Vista de entrada: minimalista, mucho espacio en blanco,
-  jerarquía clara entre marca y formulario. Se carga solo cuando
-  se renderiza la vista de login (ver cargarEstilosDeVista en utils.js).
+  SPRINT 2: logo centrado, tarjeta elevada, animación de entrada
+  suave. Los campos ahora usan las clases genéricas .campo-formulario
+  (components.css) — acá solo queda la ambientación propia del login.
   =============================================================
 */
 
@@ -13,61 +13,54 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--space-7);
-  padding: var(--space-5) var(--space-4);
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-5);
+  animation: login-entrada var(--transition-slow);
+}
+
+@keyframes login-entrada {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .login-view__marca {
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Marca simple tipo "monograma" — hasta que exista un isotipo real de Hakai Fight */
+.login-view__logo {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-button);
+  background-color: var(--color-black);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-lg);
+  letter-spacing: 0;
+  box-shadow: var(--shadow-card-hover);
 }
 
 .login-view__titulo {
-  font-size: var(--font-size-xxl);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.02em;
+  font-size: 2rem;
+}
+
+.login-view__tarjeta {
+  padding: var(--space-6) var(--space-5);
 }
 
 .login-view__formulario {
   width: 100%;
 }
 
-.login-view__campo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.login-view__etiqueta {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-gray-medium);
-}
-
-/* Inputs con estilo de línea inferior — limpio, sin cajas pesadas */
-.login-view__campo input {
-  border: none;
-  border-bottom: 1px solid var(--color-gray-light);
-  background: transparent;
-  padding: var(--space-3) 0;
-  font-size: var(--font-size-base);
-  min-height: var(--touch-target-min);
-  transition: border-color var(--transition-base);
-}
-
-.login-view__campo input:focus {
-  outline: none;
-  border-bottom-color: var(--color-accent-gold);
-}
-
-.login-view__error {
-  color: var(--color-danger);
-  font-size: var(--font-size-sm);
-}
-
 .login-view__boton {
   width: 100%;
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
 }

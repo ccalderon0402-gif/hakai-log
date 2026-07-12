@@ -2,26 +2,113 @@
   =============================================================
   views/dashboard.css
   =============================================================
+  SPRINT 2.1: la tarjeta hero es el elemento visual dominante de
+  toda la app — mayor padding, tipografía más grande, barra de
+  progreso sutil. Las tarjetas de acceso rápido bajan de jerarquía
+  pero mantienen el mismo lenguaje visual (mismo radio/sombra).
+  =============================================================
 */
 
-.dashboard-view__bienvenida h1 {
+.dashboard-view {
+  gap: var(--space-6);
+}
+
+/* ---------- Tarjeta principal (hero) ---------- */
+.dashboard-view__hero {
+  padding: var(--space-6) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  background: linear-gradient(165deg, var(--color-white) 0%, var(--color-off-white) 100%);
+}
+
+.dashboard-view__fecha {
+  color: var(--color-gray-medium);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: capitalize;
+}
+
+.dashboard-view__saludo {
+  font-size: 2rem;
   margin-top: var(--space-1);
 }
 
-.dashboard-view__tarjeta-plan {
+.dashboard-view__mensaje-motivacional {
+  color: var(--color-black-soft);
+  font-size: var(--font-size-base);
+  margin-top: var(--space-2);
+  line-height: 1.4;
+}
+
+.dashboard-view__hero-plan {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-gray-border);
+}
+
+.dashboard-view__hero-plan--vacio {
+  border-top: 1px solid var(--color-gray-border);
+  justify-content: center;
   text-align: center;
 }
 
+.dashboard-view__hero-plan-detalle {
+  flex: 1;
+  max-width: 160px;
+}
+
 .dashboard-view__numero-grande {
+  font-family: var(--font-display);
   font-size: var(--font-size-xxl);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-accent-gold);
-  line-height: 1.1;
+  font-weight: var(--font-weight-black);
+  color: var(--color-gold);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: 1;
+  margin-top: var(--space-1);
+}
+
+.dashboard-view__barra-progreso {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-gray-light);
+  overflow: hidden;
   margin-top: var(--space-2);
 }
 
-.dashboard-view__detalle-plan {
-  margin-top: var(--space-1);
+.dashboard-view__barra-progreso-relleno {
+  height: 100%;
+  background-color: var(--color-gold);
+  border-radius: var(--radius-pill);
+  transition: width var(--transition-slow);
+}
+
+.dashboard-view__hero-ultima-clase {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-gray-border);
+  color: var(--color-gold);
+}
+
+.dashboard-view__hero-ultima-clase p {
+  color: var(--color-black-soft);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- Sección de accesos rápidos ---------- */
+.dashboard-view__titulo-seccion {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-3);
 }
 
 .dashboard-view__grid-acciones {
@@ -32,14 +119,40 @@
 
 .dashboard-view__tarjeta-accion {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 112px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-black);
+  font-size: var(--font-size-base);
+}
+
+.dashboard-view__icono-accion {
+  display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 88px;
-  text-align: center;
-  font-weight: var(--font-weight-medium);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button);
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold);
 }
 
 .dashboard-view__link-admin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
   text-align: center;
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-medium);
+  padding: var(--space-3);
+  transition: color var(--transition-base);
+}
+
+.dashboard-view__link-admin:hover {
+  color: var(--color-black);
 }

@@ -1,10 +1,11 @@
 /**
  * views/historial.js
  * ---------------------------------------------------------------
- * Lista todas las clases del usuario, de más reciente a más
- * antigua. Al tocar una tarjeta se abre un modal: si la clase está
- * anulada, muestra el detalle en solo lectura; si no, permite
- * editarla o anularla.
+ * Lista todas las clases del usuario en formato línea de tiempo
+ * (Sprint 2.1) — no una lista genérica: cada clase es un punto en
+ * el tiempo, con la fecha como chip visual y una línea que conecta
+ * las sesiones. Al tocar una se abre un modal: si está anulada,
+ * detalle en solo lectura; si no, permite editarla o anularla.
  * ---------------------------------------------------------------
  */
 
@@ -47,7 +48,7 @@ function construirHtmlHistorial(clases) {
     return `
       <div class="view-padding stack">
         <h1>Historial</h1>
-        <p class="text-secondary">Todavía no registras ninguna clase.</p>
+        <p class="text-secondary">Todavía no registras ninguna clase. Cuando registres tu primera, va a aparecer acá.</p>
       </div>
     `;
   }
@@ -55,18 +56,44 @@ function construirHtmlHistorial(clases) {
   return `
     <div class="view-padding stack">
       <h1>Historial</h1>
-      ${clases.map(function (clase, indice) { return construirTarjetaDeClase(clase, indice); }).join("")}
+      <div class="historial-view__timeline">
+        ${clases.map(function (clase, indice) { return construirItemDeTimeline(clase, indice); }).join("")}
+      </div>
     </div>
   `;
 }
 
-function construirTarjetaDeClase(clase, indice) {
+/** Chip de fecha para la línea de tiempo: día grande + mes abreviado. */
+function construirChipDeFecha(fechaIso) {
+  const fecha = new Date(fechaIso);
+
+  if (isNaN(fecha.getTime())) {
+    return "";
+  }
+
+  const dia = fecha.getDate();
+  const mes = fecha
+    .toLocaleDateString("es-CL", { month: "short" })
+    .replace(".", "")
+    .toUpperCase();
+
   return `
-    <button class="card historial-view__tarjeta" data-indice="${indice}">
-      <div>
-        <p>${formatearFecha(clase.fecha)} · ${clase.tipo_entrenamiento}</p>
-        <span class="badge">${clase.anulada ? "Anulada" : clase.estado_animo}</span>
-      </div>
+    <span class="historial-view__chip-fecha">
+      <span class="historial-view__chip-dia">${dia}</span>
+      <span class="historial-view__chip-mes">${mes}</span>
+    </span>
+  `;
+}
+
+function construirItemDeTimeline(clase, indice) {
+  return `
+    <button class="historial-view__tarjeta" data-indice="${indice}">
+      ${construirChipDeFecha(clase.fecha)}
+      <span class="historial-view__linea" aria-hidden="true"></span>
+      <span class="historial-view__contenido card">
+        <span class="historial-view__tipo">${clase.tipo_entrenamiento}</span>
+        <span class="badge ${clase.anulada ? "badge--anulada" : ""}">${clase.anulada ? "Anulada" : clase.estado_animo}</span>
+      </span>
     </button>
   `;
 }
@@ -84,7 +111,7 @@ async function abrirModalDeClase(clase) {
   if (clase.anulada) {
     abrirModal(`
       <h2>${formatearFecha(clase.fecha)} · ${clase.tipo_entrenamiento}</h2>
-      <span class="badge">Anulada</span>
+      <span class="badge badge--anulada">Anulada</span>
       <p class="text-secondary" style="margin-top: var(--space-3)">${clase.notas || "Sin notas."}</p>
     `);
     return;
